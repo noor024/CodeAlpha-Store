@@ -1,0 +1,47 @@
+.admin-tools-page { min-height: 100vh; background: #f6f5fa; color: #282641; }
+.admin-tools { width: min(1180px, 100%); margin: 0 auto; padding: 38px 22px 70px; }
+.admin-tools > header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; }
+.admin-tools > header span { color: #7669c7; font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
+.admin-tools > header h1 { margin: 5px 0; font-size: clamp(28px, 4vw, 36px); }
+.admin-tools > header p { color: #777489; }
+.admin-tools > header button, .coupon-admin-form > button { padding: 10px 14px; border: 0; border-radius: 8px; background: #665bb3; color: #fff; font-weight: 700; cursor: pointer; }
+.admin-tools > nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; padding: 7px; border: 1px solid #e9e6f1; border-radius: 12px; background: #fff; }
+.admin-tools > nav button { display: flex; align-items: center; gap: 7px; padding: 10px 13px; border: 0; border-radius: 8px; background: transparent; color: #6b6880; font-weight: 700; cursor: pointer; }
+.admin-tools > nav button.active { background: #eeeaf8; color: #514798; }
+.admin-tools section > h2 { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 13px; font-size: 19px; }
+.admin-tools section > h2 span { color: #817d91; font-size: 12px; font-weight: 600; }
+.admin-tool-list { display: grid; gap: 11px; }
+.admin-tool-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 260px) auto; align-items: center; gap: 14px; padding: 16px; border: 1px solid #e9e6f1; border-radius: 12px; background: #fff; }
+.admin-tool-card p { margin-top: 6px; color: #5f5c72; line-height: 1.45; }
+.admin-tool-card small { display: block; margin-top: 7px; color: #858195; }
+.admin-tool-card em { display: block; margin-top: 8px; color: #a45731; font-size: 12px; font-style: normal; }
+.admin-tool-card > label, .coupon-admin-form label { display: grid; gap: 5px; color: #6d697f; font-size: 12px; }
+.admin-tool-card input, .coupon-admin-form input, .coupon-admin-form select { width: 100%; min-width: 0; padding: 9px; border: 1px solid #e2dfec; border-radius: 7px; background: #fff; color: #302e46; }
+.admin-tool-actions { display: flex; gap: 7px; }
+.admin-tool-actions button, .admin-delete-review { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 9px 11px; border: 0; border-radius: 7px; background: #6357ab; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.admin-tool-actions .reject, .admin-delete-review { background: #f5eeee; color: #a33e46; }
+.coupon-admin-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; padding: 16px; border: 1px solid #e9e6f1; border-radius: 12px; background: #fff; }
+.coupon-admin-form > button { align-self: end; min-height: 38px; }
+.coupon-active { display: flex !important; align-items: center; flex-direction: row; gap: 8px !important; align-self: center; }
+.coupon-active input { width: auto; }
+.coupon-row { grid-template-columns: 1fr auto; }
+.coupon-row-actions { display: flex; gap: 7px; }
+.coupon-edit { padding: 9px 11px; border: 0; border-radius: 7px; background: #eeebf7; color: #514798; font-weight: 700; cursor: pointer; }
+.admin-tools-message { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; padding: 12px; border-radius: 8px; background: #f1eef9; color: #514798; }
+.admin-tools-message button { border: 0; background: transparent; color: inherit; cursor: pointer; }
+.admin-tools-empty { padding: 24px; color: #777489; text-align: center; }
+.email-config-note { margin-top: 32px; padding: 14px; border: 1px solid #e5e2ee; border-radius: 10px; background: #fff; color: #777489; font-size: 12px; }
+.manual-refund-section { margin-top: 28px; }
+.policy-manager { margin-top: 8px; }
+.policy-admin-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 20px; padding: 16px; border: 1px solid #e9e6f1; border-radius: 12px; background: #fff; }
+.policy-admin-form label { display: grid; gap: 5px; color: #6d697f; font-size: 12px; }
+.policy-admin-form input:not([type="checkbox"]) { width: 100%; padding: 9px; border: 1px solid #e2dfec; border-radius: 7px; }
+.policy-admin-form > button { align-self: end; min-height: 38px; padding: 10px 14px; border: 0; border-radius: 8px; background: #665bb3; color: #fff; font-weight: 700; cursor: pointer; }
+.audit-card { grid-template-columns: 1fr; }
+.return-processing-card { grid-template-columns: minmax(0, 1fr) minmax(230px, 330px) auto; }
+.pickup-update-fields { display: grid; gap: 7px; }
+.pickup-update-fields input { min-width: 0; padding: 8px; border: 1px solid #e2dfec; border-radius: 7px; }
+.pickup-update-fields button, .refund-issue-button { padding: 9px 11px; border: 0; border-radius: 7px; background: #6357ab; color: #fff; font-weight: 700; cursor: pointer; }
+.refund-issue-button { background: #23804e; }
+@media (max-width: 760px) { .admin-tool-card, .return-processing-card { grid-template-columns: 1fr; } .admin-tool-actions { justify-content: flex-end; } .coupon-admin-form, .policy-admin-form { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .admin-tools { padding-inline: 14px; } .coupon-admin-form, .policy-admin-form { grid-template-columns: 1fr; } .admin-tools > nav { overflow-x: auto; } .admin-tools > nav button { white-space: nowrap; } }
