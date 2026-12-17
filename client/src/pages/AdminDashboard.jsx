@@ -408,6 +408,13 @@ function AdminDashboard() {
   ).length;
 
   const totalProducts = products.length;
+  const lowStockProducts = products.filter(
+    (product) =>
+      Number(product.stock) > 0 && Number(product.stock) <= 5
+  ).length;
+  const outOfStockProducts = products.filter(
+    (product) => Number(product.stock) === 0
+  ).length;
 
   // Customer Analytics
   const totalCustomerOrders = customers.reduce(
@@ -653,21 +660,32 @@ function AdminDashboard() {
             <p>Manage your store orders, products and customers.</p>
           </div>
 
-          <button
-            className="admin-refresh"
-            onClick={() => {
-              setError("");
-              setLoading(true);
-              fetchOrders();
-              fetchProducts();
-              fetchCustomers();
-            }}
-            disabled={loading || productLoading || customerLoading}
-          >
-            <RefreshCw size={17} />
-            Refresh Data
-          </button>
-          <Link className="admin-refresh" to="/admin/tools">Returns · Reviews · Coupons</Link>
+          <div className="admin-heading-actions">
+            <button
+              className="admin-refresh"
+              onClick={() => {
+                setError("");
+                setLoading(true);
+                fetchOrders();
+                fetchProducts();
+                fetchCustomers();
+              }}
+              disabled={loading || productLoading || customerLoading}
+            >
+              <RefreshCw
+                size={17}
+                className={
+                  loading || productLoading || customerLoading
+                    ? "admin-refresh-icon"
+                    : ""
+                }
+              />
+              Refresh Data
+            </button>
+            <Link className="admin-refresh admin-tools-link" to="/admin/tools">
+              Returns · Reviews · Coupons
+            </Link>
+          </div>
         </div>
 
         {/* Analytics Cards */}
@@ -840,15 +858,16 @@ function AdminDashboard() {
             <div>
               <h2>Manage Products</h2>
               <p>
-                Add, edit, delete and manage store inventory.{" "}
-                <strong style={{ color: "#b54708" }}>
-                  Low stock (≤5): {products.filter((p) => Number(p.stock) > 0 && Number(p.stock) <= 5).length}
-                </strong>{" "}
-                ·{" "}
-                <strong style={{ color: "#b42318" }}>
-                  Out of stock: {products.filter((p) => Number(p.stock) === 0).length}
-                </strong>
+                Add, edit, delete and manage store inventory.
               </p>
+              <div className="admin-inventory-alerts" aria-label="Inventory alerts">
+                <span className="admin-inventory-alert low">
+                  Low stock: {lowStockProducts}
+                </span>
+                <span className="admin-inventory-alert out">
+                  Out of stock: {outOfStockProducts}
+                </span>
+              </div>
             </div>
 
             <button className="admin-add-button" onClick={openAddForm}>
@@ -865,6 +884,16 @@ function AdminDashboard() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
+            {search && (
+              <button
+                type="button"
+                className="admin-search-clear"
+                onClick={() => setSearch("")}
+                aria-label="Clear product search"
+              >
+                <X size={16} />
+              </button>
+            )}
           </div>
 
           {productError ? (
@@ -915,9 +944,11 @@ function AdminDashboard() {
                       <td>
                         <span
                           className={
-                            Number(product.stock) > 0
-                              ? "admin-stock"
-                              : "admin-stock out"
+                            Number(product.stock) === 0
+                              ? "admin-stock out"
+                              : Number(product.stock) <= 5
+                              ? "admin-stock low"
+                              : "admin-stock"
                           }
                         >
                           {product.stock}
@@ -1192,6 +1223,16 @@ function AdminDashboard() {
               value={customerSearch}
               onChange={(event) => setCustomerSearch(event.target.value)}
             />
+            {customerSearch && (
+              <button
+                type="button"
+                className="admin-search-clear"
+                onClick={() => setCustomerSearch("")}
+                aria-label="Clear customer search"
+              >
+                <X size={16} />
+              </button>
+            )}
           </div>
 
           {customerLoading ? (
@@ -1288,15 +1329,8 @@ function AdminDashboard() {
               <p>View customer orders and update their status.</p>
             </div>
 
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "12px",
-                flexWrap: "wrap",
-              }}
-            >
-              <span>{orders.length} Orders</span>
+            <div className="admin-section-actions">
+              <span className="admin-section-count">{orders.length} Orders</span>
 
               <button
                 type="button"
@@ -1310,17 +1344,7 @@ function AdminDashboard() {
             </div>
           </div>
 
-          <div
-            className="admin-order-filters"
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                "minmax(220px, 2fr) repeat(2, minmax(150px, 1fr)) auto",
-              gap: "12px",
-              margin: "22px 0 12px",
-              alignItems: "center",
-            }}
-          >
+          <div className="admin-order-filters">
             <div
               className="admin-product-search"
               style={{ margin: 0, minWidth: 0 }}
@@ -1332,6 +1356,16 @@ function AdminDashboard() {
                 value={orderSearch}
                 onChange={(event) => setOrderSearch(event.target.value)}
               />
+              {orderSearch && (
+                <button
+                  type="button"
+                  className="admin-search-clear"
+                  onClick={() => setOrderSearch("")}
+                  aria-label="Clear order search"
+                >
+                  <X size={16} />
+                </button>
+              )}
             </div>
 
             <select
@@ -1372,13 +1406,7 @@ function AdminDashboard() {
             </button>
           </div>
 
-          <p
-            style={{
-              color: "#667085",
-              fontSize: "13px",
-              margin: "0 0 16px",
-            }}
-          >
+          <p className="admin-filter-result">
             Showing {filteredOrders.length} of {orders.length} orders
           </p>
 
